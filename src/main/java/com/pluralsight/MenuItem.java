@@ -1,4 +1,5 @@
 package com.pluralsight;
 
-public class MenuItem {
+public abstract class MenuItem {
+   public abstract double getPrice();
 }

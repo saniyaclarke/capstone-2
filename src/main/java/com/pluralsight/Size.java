@@ -1,4 +1,4 @@
 package com.pluralsight;
 
-public enum Size {
+public enum Size { Small, Medium, Large
 }

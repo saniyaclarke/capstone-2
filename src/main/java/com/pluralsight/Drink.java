@@ -1,4 +1,11 @@
 package com.pluralsight;
 
-public class Drink {
+public class Drink extends MenuItem{
+
+
+
+
+    public double getPrice() {
+        return 0;
+    }
 }

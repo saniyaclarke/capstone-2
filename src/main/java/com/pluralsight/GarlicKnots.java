@@ -1,4 +1,7 @@
 package com.pluralsight;
 
-public class GarlicKnots {
+public class GarlicKnots extends MenuItem{
+    public double getPrice() {
+        return 1.50;
+    }
 }
