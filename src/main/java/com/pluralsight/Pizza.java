@@ -14,7 +14,7 @@ public class Pizza extends MenuItem {
     private ArrayList<Meat> meat; //= new ArrayList<>();
 
     public Pizza(Size size, Crust crust, boolean crustStuffed, Sauce sauce, Cheese cheese, boolean extraMeat) {
-       if(this.size != null){
+       if(size != null){
            this.size = size;
        }
         this.crust = crust;
@@ -42,7 +42,6 @@ public class Pizza extends MenuItem {
     public boolean isCrustStuffed() {
         return crustStuffed;
     }
-
     public void setCrustStuffed(boolean crustStuffed) {
         this.crustStuffed = crustStuffed;
     }
@@ -60,15 +59,12 @@ public class Pizza extends MenuItem {
     public void setCheese(Cheese cheese) {
         this.cheese = cheese;
     }
-
     public boolean isExtraCheese() {
         return extraCheese;
     }
-
     public void setExtraCheese(boolean extraCheese) {
         this.extraCheese = extraCheese;
     }
-
     public double cheesePrice() {
         double cheeseTotal = 0;
 
@@ -92,32 +88,25 @@ public class Pizza extends MenuItem {
         }
         return cheeseTotal;
     }
-
     public boolean isExtraMeat() {
         return extraMeat;
     }
-
     public void setExtraMeat(boolean extraMeat) {
         this.extraMeat = extraMeat;
     }
-
     public ArrayList<RegularToppings> getRegularToppings() {
         return regularToppings;
     }
-
     public void addRegularToppings(RegularToppings regularToppings) {
         if (regularToppings != null)// Allows any null submissions to not get added to the list
             this.regularToppings.add(regularToppings);
     }
-
     public ArrayList<Meat> getMeat() {
         return meat;
     }
-
     public void addMeat(Meat meat) {
         if (meat != null)// Allows any null submissions to not get added to the list
             this.meat.add(meat);
-
     }
     public double meatPrice() {
         double meatTotal = 0;
@@ -142,7 +131,6 @@ public class Pizza extends MenuItem {
         }
         return meatTotal;
     }
-
     public double getPrice() {
         double price = 0 ;
 
