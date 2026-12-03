@@ -1,5 +1,5 @@
 package com.pluralsight;
 
-public enum RegularToppings { Onions, Mushrooms, BellPeppers, Olives, Tomatoes, Spinach, Basil, Pineapple, Anchovies;
+public enum RegularToppings { ONIONS, MUSHROOMS, BELLPEPPERS, OLIVES, TOMATOES, SPINACH, BASIL, PINEAPPLE, ANCHOVIES
 
 }

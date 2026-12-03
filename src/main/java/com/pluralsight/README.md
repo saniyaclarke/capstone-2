@@ -5,7 +5,7 @@
 
 ## Classes & Design
 - `MenuItem`: Base class for orderable items.
-- `Pizza`: Tracks size, crust, stuffed crust, and topping lists (`RegularToppings`, `PremiumToppings`).
+- `Pizza`: Tracks size, crust, stuffed crust, and topping lists (`RegularToppings`, `Meat`).
 
 ## Pricing Rules
 - (Add your size, crust, and topping prices here once `getPrice()` is done)
