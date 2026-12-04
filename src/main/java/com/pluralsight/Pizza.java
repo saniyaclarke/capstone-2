@@ -1,6 +1,7 @@
 package com.pluralsight;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Pizza extends MenuItem {
     private Size size = Size.SMALL;
@@ -12,24 +13,27 @@ public class Pizza extends MenuItem {
     private ArrayList<Meat> meats; //= new ArrayList<>();
 
     public Pizza(Size size, Crust crust, boolean crustStuffed, Sauce sauce, Cheese cheese) {
-       if(size != null){
-           this.size = size;
-       }
-       if(crust != null){
-           this.crust = crust;
-       }
+        if (size != null) {
+            this.size = size;
+        }
+        if (crust != null) {
+            this.crust = crust;
+        }
         this.crustStuffed = crustStuffed;
         this.sauce = sauce;
         this.cheese = cheese;
         this.regularToppings = new ArrayList<>();
         this.meats = new ArrayList<>();
     }
+
     public Size getSize() {
         return size;
     }
+
     public void setSize(Size size) {
         this.size = size;
     }
+
     public Crust getCrust() {
         return crust;
     }
@@ -45,6 +49,7 @@ public class Pizza extends MenuItem {
     public void setCrustStuffed(boolean crustStuffed) {
         this.crustStuffed = crustStuffed;
     }
+
     public Sauce getSauce() {
         return sauce;
     }
@@ -52,58 +57,66 @@ public class Pizza extends MenuItem {
     public void setSauce(Sauce sauce) {
         this.sauce = sauce;
 
-    } public Cheese getCheese() {
+    }
+
+    public Cheese getCheese() {
         return cheese;
     }
 
     public void setCheese(Cheese cheese) {
         this.cheese = cheese;
     }
-    public void addCheese(Cheese cheese){
-        if (cheese != null){
+
+    public void addCheese(Cheese cheese) {
+        if (cheese != null) {
             this.cheese = cheese;
 
         }
     }
+
     public ArrayList<RegularTopping> getRegularToppings() {
         return regularToppings;
     }
+
     public void addRegularToppings(RegularTopping regularTopping) {
         if (regularTopping != null)// Allows any null submissions to not get added to the list
             this.regularToppings.add(regularTopping);
     }
+
     public ArrayList<Meat> getMeat() {
         return meats;
     }
+
     public void addMeat(Meat meat) {
         if (meat != null) {// Allows any null submissions to not get added to the list
             this.meats.add(meat);
         }
     }
+
     public double getPrice() {
-        double price = 0 ;
+        double price = 0;
 
         if (this.size == Size.SMALL) {
             price += 8.50;
-        }
-        else if (this.size == Size.MEDIUM) {
-             price += 12.00;
+        } else if (this.size == Size.MEDIUM) {
+            price += 12.00;
         } else if (this.size == Size.LARGE) {
             price += 16.50;
         }
-        if (crustStuffed){
+        if (crustStuffed) {
             price += 2.50;
         }
-        if(this.cheese != null) {
+        if (this.cheese != null) {
             price += this.cheese.cheesePrice();
         }
-        for(Meat meatI : meats){
+        for (Meat meatI : meats) {
             price += meatI.meatPrice();
         }
-        return price ;
+        return price;
     }
+
     @Override
-    public String toString(){
+    public String toString() {
         return this.size + " Pizza ";
     }
 }
