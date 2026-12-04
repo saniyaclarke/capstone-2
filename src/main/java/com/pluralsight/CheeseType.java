@@ -1,4 +1,4 @@
 package com.pluralsight;
 
-public enum CheeseType { MOZZERELLA, PARMESAN, RICOTTA, GOATCHEESE, FETA
+public enum CheeseType { MOZZARELLA, PARMESAN, RICOTTA, GOATCHEESE, FETA
 }

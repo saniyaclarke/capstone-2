@@ -4,6 +4,11 @@ public class Drink extends MenuItem {
     private String flavor;
     private Size size;
 
+    public Drink(Size size, String flavor) {
+        this.size = size;
+        this.flavor = flavor;
+    }
+
     public String getFlavor() {
         return flavor;
     }
@@ -33,6 +38,10 @@ public class Drink extends MenuItem {
         }
 
         return price;
+    }
+    @Override
+    public String toString(){
+        return  Size.
     }
 
 }

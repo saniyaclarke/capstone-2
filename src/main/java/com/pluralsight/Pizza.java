@@ -102,4 +102,8 @@ public class Pizza extends MenuItem {
         }
         return price ;
     }
+    @Override
+    public String toString(){
+        return this.size + " Pizza ";
+    }
 }

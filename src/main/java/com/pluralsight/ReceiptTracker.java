@@ -2,6 +2,7 @@ package com.pluralsight;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.text.DecimalFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
@@ -16,32 +17,40 @@ public class ReceiptTracker {
         return orders;
     }
 
-    public void saveReceipt(Order orderAdded) {
-        if (orderAdded == null || orderAdded.isEmpty()) {
+    public void saveReceipt(ArrayList<Order> odersToSave) {
+        if (odersToSave == null || odersToSave.isEmpty()){
             return;
         }
-        for (Order currentOrder : orders) {
+        for(Order currentOrder : odersToSave){
+
+            if (currentOrder == null || currentOrder.isEmpty() || currentOrder.getSubmittedAt() == null) {
+                continue;
+            }
+
             String fileStamp = currentOrder.getSubmittedAt().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
+            saveTransaction(fileStamp, currentOrder);
+
         }
     }
 
     public static void saveTransaction(String fileStamp, Order currentOrder) {
+        DecimalFormat priceFormat = new DecimalFormat("0.00");
 
         String receiptPath = "src/main/resources/receipts/" + fileStamp + ".txt";
         try {
             FileWriter fileWriter = new FileWriter(receiptPath);
             fileWriter.write("\"Order Receipt - Pizza-Licioussssss\" \n");
-            for (MenuItem item : currentOrder.getItems()) {
-                fileWriter.write(item + " | " + item.getPrice() + "\n");
+            for (MenuItem item : currentOrder.getItems()){
+                String itemPrice = priceFormat.format(item.getPrice());
+                fileWriter.write(item + " | " + itemPrice + "\n");
             }
-            fileWriter.write("Subtotal: $ " + currentOrder.getFinalTotal());
+            fileWriter.write("Subtotal: $ " + priceFormat.format(currentOrder.getFinalTotal()));
             {
             }
             fileWriter.close();
-        } catch (IOException e){
+        } catch (IOException e) {
             System.out.println("Issue with file,");
         }
+
     }
-
 }
-
