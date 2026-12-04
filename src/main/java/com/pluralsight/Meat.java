@@ -12,19 +12,15 @@ public class Meat {
         this.size = size;
 
     }
-
     public MeatType getMeatType() {
         return meatType;
     }
-
     public boolean isExtra() {
         return isExtra;
     }
-
     public Size getSize() {
         return size;
     }
-
     public double meatPrice() {
         double meatTotalPrice = 0;
 

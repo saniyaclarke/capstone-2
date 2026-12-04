@@ -11,24 +11,19 @@ public class Order {
         this.items = new ArrayList<>();
         this.submittedAt = submittedAt;
     }
-
     public LocalDateTime getSubmittedAt() {
         return submittedAt;
     }
-
     public ArrayList<MenuItem> getItems() {
         return items;
     }
-
     public void addItem(ArrayList<MenuItem> itemsToAdd) {
-
         if(itemsToAdd == null) {
             return;
         }
         for( MenuItem itemI: itemsToAdd){
             if(itemI != null){
                 this.items.add(itemI);
-
             }
         }
     }
@@ -40,14 +35,12 @@ public class Order {
     public void clearOrder(){
         this.items.clear();
     }
-
     public double getFinalTotal(){
         double orderTotal = 0;
 
         for(MenuItem itemI : this.items){
             if(itemI != null){
                 orderTotal += itemI.getPrice();
-
             }
         }
         return orderTotal;

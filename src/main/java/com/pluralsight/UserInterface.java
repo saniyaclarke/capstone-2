@@ -65,7 +65,6 @@ public class UserInterface {
             }
         } while (!option.equals("X"));
     }
-
     private void createPizza() {
         System.out.println("Create Your Pizza");
 
@@ -141,4 +140,5 @@ public class UserInterface {
                 sauce = Sauce.MARINARA;
                 break;
         }
-
+    }
+    }

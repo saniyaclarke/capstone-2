@@ -12,11 +12,9 @@ public class ReceiptTracker {
     public ReceiptTracker(ArrayList<Order> orders) {
         this.orders = orders;
     }
-
     public ArrayList<Order> getOrders() {
         return orders;
     }
-
     public void saveReceipt(ArrayList<Order> odersToSave) {
         if (odersToSave == null || odersToSave.isEmpty()){
             return;
@@ -26,13 +24,10 @@ public class ReceiptTracker {
             if (currentOrder == null || currentOrder.isEmpty() || currentOrder.getSubmittedAt() == null) {
                 continue;
             }
-
             String fileStamp = currentOrder.getSubmittedAt().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
             saveTransaction(fileStamp, currentOrder);
-
         }
     }
-
     public static void saveTransaction(String fileStamp, Order currentOrder) {
         DecimalFormat priceFormat = new DecimalFormat("0.00");
 
@@ -51,6 +46,5 @@ public class ReceiptTracker {
         } catch (IOException e) {
             System.out.println("Issue with file,");
         }
-
     }
 }

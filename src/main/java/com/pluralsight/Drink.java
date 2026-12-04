@@ -8,24 +8,18 @@ public class Drink extends MenuItem {
         this.size = size;
         this.flavor = flavor;
     }
-
     public String getFlavor() {
         return flavor;
     }
-
     public void setFlavor(String flavor) {
         this.flavor = flavor;
     }
-
     public Size getSize() {
         return size;
     }
-
     public void setSize(Size size) {
         this.size = size;
     }
-
-
     public double getPrice() {
         double price = 0;
 
@@ -36,7 +30,6 @@ public class Drink extends MenuItem {
         } else if (this.size == Size.LARGE) {
             price += 3.00;
         }
-
         return price;
     }
     @Override

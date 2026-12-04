@@ -25,7 +25,6 @@ public class Pizza extends MenuItem {
         this.regularToppings = new ArrayList<>();
         this.meats = new ArrayList<>();
     }
-
     public Size getSize() {
         return size;
     }
@@ -56,9 +55,7 @@ public class Pizza extends MenuItem {
 
     public void setSauce(Sauce sauce) {
         this.sauce = sauce;
-
     }
-
     public Cheese getCheese() {
         return cheese;
     }
@@ -66,14 +63,11 @@ public class Pizza extends MenuItem {
     public void setCheese(Cheese cheese) {
         this.cheese = cheese;
     }
-
     public void addCheese(Cheese cheese) {
         if (cheese != null) {
             this.cheese = cheese;
-
         }
     }
-
     public ArrayList<RegularTopping> getRegularToppings() {
         return regularToppings;
     }
@@ -82,7 +76,6 @@ public class Pizza extends MenuItem {
         if (regularTopping != null)// Allows any null submissions to not get added to the list
             this.regularToppings.add(regularTopping);
     }
-
     public ArrayList<Meat> getMeat() {
         return meats;
     }
@@ -92,7 +85,6 @@ public class Pizza extends MenuItem {
             this.meats.add(meat);
         }
     }
-
     public double getPrice() {
         double price = 0;
 
@@ -114,7 +106,6 @@ public class Pizza extends MenuItem {
         }
         return price;
     }
-
     @Override
     public String toString() {
         return this.size + " Pizza ";

@@ -9,7 +9,6 @@ public class Cheese {
         this.size = size;
         this.cheese_Type = cheese_Type;
         this.isExtra = isExtra;
-
     }
     public CheeseType getCheese_Type() {
         return cheese_Type;
@@ -17,11 +16,9 @@ public class Cheese {
     public boolean isExtra() {
         return isExtra;
     }
-
     public Size getSize() {
         return size;
     }
-
     public double cheesePrice() {
         double cheeseTotalPrice = 0;
 
@@ -47,7 +44,6 @@ public class Cheese {
         }
         return cheeseTotalPrice;
     }
-
     @Override
     public String toString() {
         return cheese_Type.toString();
