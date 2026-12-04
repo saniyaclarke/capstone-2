@@ -59,21 +59,6 @@ public class Pizza extends MenuItem {
     public void setCheese(Cheese cheese) {
         this.cheese = cheese;
     }
-
-    public double cheesePrice() {
-        double cheeseTotal = 0;
-
-        if (this.cheese != null) {
-            if (this.size == Size.SMALL) {
-                cheeseTotal += 0.75;
-            } else if (this.size == Size.MEDIUM) {
-                cheeseTotal += 1.50;
-            } else if (this.size == Size.LARGE) {
-                cheeseTotal += 2.25;
-            }
-        }
-        return cheeseTotal;
-    }
     public void addCheese(Cheese cheese){
         if (cheese != null){
             this.cheese = cheese;
@@ -109,11 +94,11 @@ public class Pizza extends MenuItem {
         if (crustStuffed){
             price += 2.50;
         }
-        price += cheesePrice();
-
+        if(this.cheese != null) {
+            price += this.cheese.cheesePrice();
+        }
         for(Meat meatI : meats){
             price += meatI.meatPrice();
-
         }
         return price ;
     }

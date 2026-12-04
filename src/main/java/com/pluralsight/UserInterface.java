@@ -7,9 +7,8 @@ public class UserInterface {
 
         Scanner input = new Scanner(System.in);
 
-        Pizza p1 = new Pizza(Size.SMALL, Crust.REGULAR, false, null, new Cheese(Size.SMALL, CheeseType.FETA, false));
-
-        System.out.println(" " + p1.getPrice() +" " +  p1.getCheese() + " " +  p1.getMeat());
+        System.out.println("Welcome to Pizza-Licioussssss");
+        System.out.println("Would you like to place an order?");
 
     }
 }
