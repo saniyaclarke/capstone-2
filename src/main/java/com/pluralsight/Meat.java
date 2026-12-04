@@ -49,7 +49,6 @@ public class Meat {
             }
         }
         return meatTotalPrice;
-
     }
 
 }

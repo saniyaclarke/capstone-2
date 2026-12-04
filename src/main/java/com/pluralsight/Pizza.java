@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Pizza extends MenuItem {
     private Size size = Size.SMALL;
-    private Crust crust;
+    private Crust crust = Crust.REGULAR;
     private boolean crustStuffed;
     private Sauce sauce;
     private Cheese cheese;
@@ -15,7 +15,9 @@ public class Pizza extends MenuItem {
        if(size != null){
            this.size = size;
        }
-        this.crust = crust;
+       if(crust != null){
+           this.crust = crust;
+       }
         this.crustStuffed = crustStuffed;
         this.sauce = sauce;
         this.cheese = cheese;
@@ -107,7 +109,12 @@ public class Pizza extends MenuItem {
         if (crustStuffed){
             price += 2.50;
         }
+        price += cheesePrice();
 
+        for(Meat meatI : meats){
+            price += meatI.meatPrice();
+
+        }
         return price ;
     }
 }
